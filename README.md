@@ -4,7 +4,7 @@ Prácticas de soporte técnico y help desk hechas en mi propio laboratorio. Cada
 
 | Módulo | Tema | Estado |
 | --- | --- | --- |
-| [01](01-windows-diagnostico/) | Windows 10/11 y diagnóstico de PC | En curso |
+| [01](01-windows-diagnostico/) | Windows 10/11 y diagnóstico de PC | En curso (1 de 5 casos) |
 | [02](02-active-directory/) | Active Directory: dominio, usuarios, grupos, GPO, DHCP y DNS | Pendiente |
 | [03](03-microsoft-365/) | Administración de Microsoft 365 y Google Workspace | Pendiente |
 | [04](04-tickets-glpi/) | Gestión de tickets con GLPI y base de conocimiento (ITIL) | Pendiente |
