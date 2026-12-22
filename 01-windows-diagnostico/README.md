@@ -57,7 +57,8 @@ Reclamo típico de help desk, practicado sobre un equipo real y compartido con o
   1. Desinstalé Power BI Desktop (1,10 GB), que no se usaba.
   2. Limpié la caché de npm con `npm cache clean --force`: pasó de 0,74 GB a 0.
   3. Eliminé las carpetas que quedaban de Roblox, Discord y Zoom (2,56 GB).
-  4. No toqué los archivos de otros usuarios.
+  4. Limpié la caché de Chrome y los archivos temporales de Windows. No medí por separado cuánto liberó cada uno.
+  5. No toqué los archivos de otros usuarios.
 - **Resultado:** 3,9 GB más de espacio libre.
 
 | Medición | Antes | Después |
