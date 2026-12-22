@@ -90,3 +90,59 @@ Diagnóstico:
 Después:
 
 ![Espacio usado y libre, después](img/caso2-despues-disco.png)
+
+### Caso 3 — "Mandé a imprimir y no sale nada"
+
+**Falla simulada:** no tengo una impresora física, así que creé una de prueba (`IMPRESORA-LAB`) que apuntaba a una dirección IP sin respuesta. Al terminar la eliminé.
+
+- **Problema:** el documento queda en la cola con error y no se imprime.
+- **Diagnóstico:**
+  1. El servicio Cola de impresión (Spooler) estaba en ejecución, así que no era la causa.
+  2. El trabajo figuraba en la cola con estado "Error", y la impresora también.
+  3. La impresora usaba el puerto `IP_LAB`, con la dirección 192.0.2.10.
+  4. Con `Test-NetConnection` comprobé que esa dirección no respondía al ping ni en el puerto 9100, el habitual de las impresoras de red.
+- **Causa:** la impresora estaba configurada con una dirección IP que no respondía.
+- **Qué hice:**
+  1. Verifiqué que las otras impresoras no tuvieran trabajos pendientes, para no borrar nada ajeno.
+  2. Detuve el Spooler, borré los archivos de la cola y lo volví a iniciar.
+  3. Corregí el puerto de la impresora. Como no hay equipo físico, usé el puerto que guarda en PDF.
+  4. Mandé una impresión de prueba.
+- **Inconveniente:** un archivo temporal de la cola no se pudo borrar porque lo usaba otro proceso. Al reiniciar el servicio, la cola quedó vacía igual.
+- **Resultado:** la cola quedó vacía, el servicio en ejecución y la prueba se imprimió bien.
+- **Qué aprendí:** vaciar la cola solo destraba. Si no se corrige la causa, el próximo trabajo se vuelve a trabar.
+- **Prevención:** asignar a las impresoras de red una IP fija o una reserva en el DHCP, para que la dirección no cambie.
+
+**Comandos principales** (PowerShell como administrador):
+
+```powershell
+# Diagnóstico
+Get-Service Spooler
+Get-PrintJob -PrinterName "IMPRESORA-LAB"
+Get-PrinterPort -Name "IP_LAB" | Select-Object Name, PrinterHostAddress
+Test-NetConnection 192.0.2.10 -Port 9100
+
+# Vaciar la cola (borra los trabajos de TODAS las impresoras)
+Stop-Service Spooler -Force
+Remove-Item "$env:SystemRoot\System32\spool\PRINTERS\*" -Force
+Start-Service Spooler
+```
+
+**Capturas** (recortadas y con el nombre de usuario tapado)
+
+Diagnóstico:
+
+![Trabajo con error en la cola](img/caso3-trabajo-trabado.png)
+
+![Impresora en estado de error](img/caso3-impresora-en-error.png)
+
+![Dirección IP del puerto](img/caso3-puerto-ip.png)
+
+![La dirección no responde](img/caso3-sin-respuesta-red.png)
+
+Solución:
+
+![Cola destrabada y servicio reiniciado](img/caso3-destrabar-cola.png)
+
+![Impresión de prueba correcta](img/caso3-prueba-corregida.png)
+
+![Impresora de prueba eliminada](img/caso3-impresoras-final.png)
