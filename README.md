@@ -1,6 +1,6 @@
 # Laboratorio de Soporte IT — Luis Rojas
 
-Prácticas de soporte técnico y help desk hechas en mi propio laboratorio (máquinas virtuales en VirtualBox). Cada carpeta es un módulo y tiene casos reales del día a día de soporte con el mismo formato: **problema → qué hice → resultado**, con capturas.
+Prácticas de soporte técnico y help desk hechas en mi propio laboratorio. Cada carpeta es un módulo y tiene casos reales del día a día de soporte con el mismo formato: **problema → qué hice → resultado**, con capturas.
 
 | Módulo | Tema | Estado |
 | --- | --- | --- |

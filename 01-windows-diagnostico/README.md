@@ -1,6 +1,6 @@
 # Módulo 01 — Windows y diagnóstico de PC
 
-**Entorno:** máquina virtual con Windows 11 Enterprise (evaluación) en VirtualBox. Antes de cada práctica guardo una instantánea ("Windows limpio") para volver atrás.
+**Entorno:** notebook HP 14 con Windows 11 Home, Intel Core i3-1005G1, 4 GB de RAM y SSD de 119 GB. Es un equipo en uso, así que solo hago cambios reversibles.
 
 **Herramientas:** Administrador de tareas, Visor de eventos, Administración de discos, Administrador de dispositivos, Servicios, msconfig.
 
